@@ -1,0 +1,9 @@
+# Organizer wheelhouse metric/gemma-4-developer-agent-wheelhouse, version 31.
+# Install offline in the official Python 3.12 GPU image, never on the local PC.
+swegemma==0.2.11
+adk-submission==0.2.13
+adk-eval-core==0.1.0
+google-adk==1.36.1
+google-genai==2.11.0
+vllm==0.19.1
+transformers==5.13.1

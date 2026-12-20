@@ -1,0 +1,7 @@
+agent_class: SequentialAgent
+name: gemma_v3_turbo_rescue
+description: Fast conditional early-exit solver with budget-guarded fresh-context
+  rescue.
+sub_agents:
+- config_path: sub_agents/primary_solver.yaml
+- config_path: sub_agents/rescue_solver.yaml

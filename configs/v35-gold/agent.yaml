@@ -1,0 +1,13 @@
+agent_class: LlmAgent
+name: gemma_v35_gold
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Balanced 31B single agent combining V1-Clean depth with V3-Turbo speed and edge-case checks.
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

@@ -1,0 +1,13 @@
+agent_class: LlmAgent
+name: gemma_e4b_zero_single
+model: gemma-4-e4b-it-qat-w4a16-ct
+description: Zero-think Gemma 4 E4B single agent with 1-strike edit fallback and behavioral verification.
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling.yaml

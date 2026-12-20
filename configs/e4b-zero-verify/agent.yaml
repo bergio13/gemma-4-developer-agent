@@ -1,0 +1,7 @@
+agent_class: SequentialAgent
+name: gemma_e4b_zero_verify
+description: Zero-think E4B solver (no submit_patch) followed by fresh-context execution
+  verifier & repairer.
+sub_agents:
+- config_path: sub_agents/stage1_solver.yaml
+- config_path: sub_agents/stage2_verifier.yaml

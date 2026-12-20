@@ -1,0 +1,41 @@
+{
+  "startup_seconds": 382.5,
+  "total_wall_seconds": 13667.5,
+  "stopped_early": true,
+  "candidates": {
+    "V3-Turbo": {
+      "tasks": 20,
+      "resolved": 8,
+      "resolve_rate": 0.4,
+      "mean_task_seconds": 291.3,
+      "median_task_seconds": 292.2,
+      "p90_task_seconds": 424.1,
+      "projected_120_task_hours": 9.82,
+      "non_empty_patches": 16,
+      "stage1_early_exits": 0,
+      "stage2_activations": 0,
+      "stage2_solves": 0
+    },
+    "V3.5-Gold": {
+      "tasks": 20,
+      "resolved": 8,
+      "resolve_rate": 0.4,
+      "mean_task_seconds": 316.9,
+      "median_task_seconds": 325.3,
+      "p90_task_seconds": 454.2,
+      "projected_120_task_hours": 10.67,
+      "non_empty_patches": 19,
+      "stage1_early_exits": 0,
+      "stage2_activations": 0,
+      "stage2_solves": 0
+    }
+  },
+  "pairwise": {
+    "V3-Turbo-vs-V3.5-Gold": {
+      "common": 20,
+      "gains": [],
+      "regressions": [],
+      "net": 0
+    }
+  }
+}

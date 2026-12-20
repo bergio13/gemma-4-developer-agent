@@ -1,0 +1,20 @@
+{
+  "versions": {
+    "swegemma": "0.2.11",
+    "adk-submission": "0.2.13",
+    "adk-eval-core": "0.1.0",
+    "google-adk": "1.36.1",
+    "google-genai": "2.11.0"
+  },
+  "candidate": "V4-Precision",
+  "model": "gemma-4-31b-it-qat-w4a16-ct",
+  "sampling": {
+    "temperature": 0.2,
+    "max_output_tokens": 8192,
+    "thinking_budget": 4096,
+    "include_thoughts": true
+  },
+  "no_hints_passed": true,
+  "with_hints_passed": true,
+  "all_passed": true
+}

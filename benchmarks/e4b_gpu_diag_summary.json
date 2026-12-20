@@ -1,0 +1,45 @@
+{
+  "startup_seconds": 361.5,
+  "total_wall_seconds": 875.1,
+  "stopped_early": true,
+  "candidates": {
+    "E4B-Zero-Single": {
+      "tasks": 1,
+      "resolved": 0,
+      "resolve_rate": 0.0,
+      "mean_task_seconds": 50.2,
+      "median_task_seconds": 50.2,
+      "projected_120_task_hours": 1.77,
+      "non_empty_patches": 1,
+      "explicit_submits": 1,
+      "stage2_activations": 0,
+      "stage2_edits": 0,
+      "edit_file_calls": 1,
+      "edit_file_errors": 0
+    },
+    "E4B-Zero-Verify": {
+      "tasks": 2,
+      "resolved": 1,
+      "resolve_rate": 0.5,
+      "mean_task_seconds": 113.1,
+      "median_task_seconds": 113.1,
+      "projected_120_task_hours": 3.87,
+      "non_empty_patches": 1,
+      "explicit_submits": 2,
+      "stage2_activations": 2,
+      "stage2_edits": 1,
+      "edit_file_calls": 6,
+      "edit_file_errors": 0
+    }
+  },
+  "pairwise": {
+    "E4B-Zero-Single-vs-E4B-Zero-Verify": {
+      "common": 1,
+      "gains": [
+        "rich_2725"
+      ],
+      "regressions": [],
+      "net": 1
+    }
+  }
+}

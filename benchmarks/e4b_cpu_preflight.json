@@ -1,0 +1,69 @@
+{
+  "versions": {
+    "swegemma": "0.2.11",
+    "adk-submission": "0.2.13",
+    "adk-eval-core": "0.1.0",
+    "google-adk": "1.36.1",
+    "google-genai": "2.11.0"
+  },
+  "validations": {
+    "E4B-Zero-Single": {
+      "validate_directory": "ok",
+      "models": [
+        "gemma-4-e4b-it-qat-w4a16-ct"
+      ]
+    },
+    "E4B-Zero-Verify": {
+      "validate_directory": "ok",
+      "models": [
+        "gemma-4-e4b-it-qat-w4a16-ct"
+      ]
+    },
+    "E4B-Calibrated": {
+      "validate_directory": "ok",
+      "models": [
+        "gemma-4-e4b-it-qat-w4a16-ct"
+      ]
+    }
+  },
+  "contract_tests": {
+    "e4b_zero_single_no_hints": {
+      "passed": true,
+      "calls": 3,
+      "thinking_budget": 0
+    },
+    "e4b_zero_single_with_hints": {
+      "passed": true,
+      "calls": 3
+    },
+    "e4b_zero_verify_keep_pass": {
+      "passed": true,
+      "calls": 5,
+      "stage1_tools": [
+        "edit_file",
+        "read_file",
+        "run_command",
+        "write_file"
+      ],
+      "stage2_tools": [
+        "edit_file",
+        "get_status",
+        "read_file",
+        "run_command",
+        "submit_patch",
+        "write_file"
+      ],
+      "stage2_num_contents": 1
+    },
+    "e4b_zero_verify_catch_repair": {
+      "passed": true,
+      "calls": 6
+    },
+    "e4b_calibrated": {
+      "passed": true,
+      "thinking_budget": 768,
+      "include_thoughts": true
+    }
+  },
+  "all_passed": true
+}

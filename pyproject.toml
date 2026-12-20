@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemma-agent"
+version = "0.1.0"
+description = "Reproducible declarative agents for the Gemma 4 competition harness"
+requires-python = ">=3.12"
+dependencies = ["PyYAML>=6,<7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gemma_agent = ["assets/source-location/SKILL.md", "assets/source-location/scripts/locate.py"]

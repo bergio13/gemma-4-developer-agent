@@ -1,0 +1,6 @@
+agent_class: SequentialAgent
+name: gemma_v2_rescue
+description: Conditional early-exit primary solver with fresh-context rescue stage.
+sub_agents:
+- config_path: sub_agents/primary_solver.yaml
+- config_path: sub_agents/rescue_solver.yaml
