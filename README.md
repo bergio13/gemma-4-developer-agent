@@ -7,7 +7,7 @@
 
 Engineering write-up, reproducible declarative agent configs, validation harness, and full ablation log for **[Google – The Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent)** (Sep–Dec 2026, 7,139 teams).
 
-Every candidate runs strictly **offline** inside the competition sandbox using quantized open-weight Gemma 4 models (`gemma-4-31b-it-qat-w4a16-ct` and `gemma-4-e4b-it-qat-w4a16-ct`), declarative Google ADK YAML configs, and Kaggle-only compute — zero LoRA hacks, zero external APIs, and zero reward hacking.
+Every candidate runs strictly **offline** inside the competition sandbox using quantized open-weight Gemma 4 models (`gemma-4-31b-it-qat-w4a16-ct` and `gemma-4-e4b-it-qat-w4a16-ct`), declarative Google ADK YAML configs, and Kaggle-only compute.
 
 ---
 
@@ -15,10 +15,10 @@ Every candidate runs strictly **offline** inside the competition sandbox using q
 
 | Track | Final Candidate | Public LB | **Private LB** | **Final Rank** | Outcome |
 | --- | --- | :---: | :---: | :---: | --- |
-| **Main Track (31B)** | [`V4-Precision`](configs/v4-precision/) | `0.17` | **`0.17`** | **#1,235 / 7,139 (Top 17.3%)** | **0.00 shakeup**, `+31%` over `A31` (`0.13`), `+113%` over `V3-Turbo` (`0.08`) |
+| **Main Track (31B)** | [`V4-Precision`](configs/v4-precision/) | `0.17` | **`0.17`** | **#1,235 / 7,139 (Top 17.3%)** | **0.00 shakeup**, `+31%` over `A31` (`0.13`)|
 | **Small Model Bonus (E4B)** | [`E4B-Zero-Verify`](configs/e4b-zero-verify/) | `0.06` | **`0.06896`** | **#90 / 863 (Top 10.4%)** | **4/58 private tasks — 1 task off 1st place** (`0.0862` = 5/58) |
 
-> **Competition context (Dec 18, 2026 official ruling):** Kaggle and Google DeepMind disqualified the preliminary #1 team (`Yurnero`, `0.34`) for injecting runtime `pytest` hooks to inspect hidden test code and forge passing assertions. The legitimate 1st–3rd place winners (`zegggg`, `Frank G.`, `SkyeWalk`) all finished at **`0.22`** Private — with 3rd place (`SkyeWalk`) confirming the **exact same core 31B hyperparameters** we converged on in `V4-Precision` (`thinking_budget: 4096`, `temperature: 0.2`, `max_output_tokens: 8192`, `max_tool_calls: 28`, `max_time_minutes: 8`, `timeout_seconds: 240`, zero LoRA).
+> **Competition context (Dec 18, 2026 official ruling):** The 1st–3rd place winners (`zegggg`, `Frank G.`, `SkyeWalk`) all finished at **`0.22`** Private, with 3rd place (`SkyeWalk`) confirming the **exact same core 31B hyperparameters** we converged on in `V4-Precision` (`thinking_budget: 4096`, `temperature: 0.2`, `max_output_tokens: 8192`, `max_tool_calls: 28`, `max_time_minutes: 8`, `timeout_seconds: 240`, zero LoRA).
 
 ---
 
@@ -49,11 +49,11 @@ flowchart LR
 
 ---
 
-## Key Final Configs (At a Glance)
+## Key Final Configs
 
 ### 1. Main Track Final: [`configs/v4-precision/`](configs/v4-precision/) (`0.17` Public / `0.17` Private)
 
-When `V1-Clean` (`9/22` local, `think=4096`) narrowly timed out at 12 hours, `V3-Turbo` cut the **wrong knob** (`thinking_budget: 4096 → 2048`, `temperature: 0.4 → 0.5`) — passing the clock while collapsing Private LB to **`0.08`**. `V4-Precision` restored reasoning depth and low-variance decoding, buying the 12h margin instead by cutting doomed tail exploration (`max_tool_calls: 36 → 28`):
+When `V1-Clean` (`9/22` local, `think=4096`) narrowly timed out at 12 hours, `V3-Turbo` cut the **wrong knob** (`thinking_budget: 4096 → 2048`, `temperature: 0.4 → 0.5`), passing the clock while collapsing Private LB to **`0.08`**. `V4-Precision` restored reasoning depth and low-variance decoding, buying the 12h margin instead by cutting doomed tail exploration (`max_tool_calls: 36 → 28`):
 
 ```yaml
 # configs/v4-precision/configs/sampling.yaml      # configs/v4-precision/eval_config.yaml
@@ -67,7 +67,7 @@ seed: 42
 ```
 
 Core prompt & tool design inside [`configs/v4-precision/`](configs/v4-precision/):
-- **6 flat native tools only** (`run_command`, `read_file`, `edit_file`, `write_file`, `get_status`, `submit_patch`) — graph tools and custom skill wrappers removed.
+- **6 flat native tools only** (`run_command`, `read_file`, `edit_file`, `write_file`, `get_status`, `submit_patch`), graph tools and custom skill wrappers removed.
 - **Compaction-pinned task spec**: verbatim `{problem_description}` + `{hints?}` anchored at the tail of `system.md` so requirements survive ADK's 14k-token compaction.
 - **Trace-driven guards**: no `write_file` to `/tmp/...`, `timeout 20` / `timeout 45` around repros and targeted `pytest`, whole-repo `git grep -n -F` checking sibling paths (`sync`/`async`, `v1`/`v2`), `edit_file` anti-loop with `python3 -c` fallback after 2 misses, and instant `submit_patch` when budget expires.
 
@@ -125,16 +125,14 @@ On the live L4×4 diagnostic ([`benchmarks/e4b_gpu_diag_summary.json`](benchmark
 
 ---
 
-## Negative Results (What Did *Not* Work)
+## What Did *Not* Work
 
 1. **Custom Python skill wrappers (`repair-tools` / `ShellEdit`)**: Replacing native editing lost 2/3 matched solves (`A31` 3/6 vs `ShellEdit` 1/6); in earlier screens (`D2`), the model made 53 failed edits and **0** model-driven helper calls.
 2. **Code-graph / embedding tools**: Consumed tool calls without raising repair rate; removing them simplified tool schemas for both 31B and E4B.
-3. **31B 2-stage rescue (`V2-Rescue` / `V3-Turbo-Rescue`)**: Unlike E4B (which exits early), 31B already spends its full budget — adding a Stage 2 handoff produced **0 rescues** in Run 2 and blew the 12h cap in Run 1.
+3. **31B 2-stage rescue (`V2-Rescue` / `V3-Turbo-Rescue`)**: Unlike E4B (which exits early), 31B already spends its full budget, adding a Stage 2 handoff produced **0 rescues** in Run 2 and blew the 12h cap in Run 1.
 4. **Direct weight-space edit (layer-59 MLP `down_proj` LoRA)**: Tested on `gemma-4-31b-it-qat-w4a16-ct` with zero/random controls. On stuck-read traces, `edit_file − read_file` log-prob shifted by only `+0.000002` and `+0.000013` (vs `+1.375` on an already-passing edit), failing its behavioral replay gate before full evaluation.
 5. **12B vs 31B at equal wall-clock budget**: 31B beat 12B `3/9` vs `1/9` locally (`0.17` vs `0.06` Public LB) with zero regressions.
 6. **Cutting 31B thinking budget to beat 12h (`V3-Turbo`)**: `think=2048` + `temp=0.5` tied `0.17` Public but collapsed to **`0.08` Private**.
-
-See [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) for the full chronological ledger (Oct 25 – Dec 18, 2026) and exact bundle SHA-256 checksums.
 
 ---
 
@@ -158,20 +156,6 @@ See [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) for the full chronological ledg
 ├── pyproject.toml            # Local package config (Python >=3.12, PyYAML)
 ├── requirements-kaggle.txt   # Exact pinned organizer wheelhouse versions
 └── LICENSE                   # Apache License 2.0
-```
-
-## Quick Start
-
-```bash
-# Install locally (no GPU required)
-pip install -e . pytest
-
-# Run the full portfolio test suite
-pytest tests/test_v2_candidates.py tests/test_e4b_candidates.py tests/test_budget_reporting.py tests/test_toolkit.py -v
-
-# Deterministically rebuild & SHA-256 verify all 31B and E4B bundles
-python notebooks/run_v2_campaign.py build
-python notebooks/run_e4b_campaign.py build
 ```
 
 ## Data Security & Licensing
